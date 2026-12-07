@@ -1,17 +1,89 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* ========================================
-   Theme Configuration
-======================================== */
+/* =========================================
+   1. Global Theme Variables
+========================================= */
 
-@theme {
-  --font-sans: "Familjen Grotesk", sans-serif;
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  --card: #ffffff;
+  --card-foreground: #171717;
+
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f5f5f5;
+  --secondary-foreground: #171717;
+
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a3a3a3;
+
+  --radius: 0.625rem;
 }
 
-/* ========================================
-   Global Styles
-======================================== */
+/* =========================================
+   2. Tailwind Theme Configuration
+========================================= */
+
+@theme inline {
+  /* Typography */
+  --font-sans: "Familjen Grotesk", sans-serif;
+
+  /* Border Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Theme Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* =========================================
+   3. Global Base Styles
+========================================= */
 
 @layer base {
   * {
@@ -23,16 +95,21 @@
     font-size: 14px;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
+
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     @apply bg-background text-foreground;
+
     font-family: "Familjen Grotesk", sans-serif;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.5;
+
+    min-width: 320px;
+    min-height: 100vh;
   }
 
   button,
@@ -43,48 +120,99 @@
   }
 
   button {
-    @apply cursor-pointer;
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Familjen Grotesk", sans-serif;
+    font-weight: 600;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
 
-/* ========================================
-   Typography Utilities
-======================================== */
+/* =========================================
+   4. Reusable Typography Components
+========================================= */
 
 @layer components {
+
+  /* Page Heading */
   .page-title {
     @apply text-xl font-semibold tracking-tight;
   }
 
+  /* Section Heading */
   .section-title {
     @apply text-base font-semibold tracking-tight;
   }
 
+  /* Table Header */
   .table-header {
     @apply text-xs font-semibold uppercase tracking-wider;
   }
 
+  /* Table Cell */
   .table-cell {
     @apply text-[13px] font-normal;
   }
 
+  /* Form Label */
   .form-label {
     @apply text-sm font-medium;
   }
 
+  /* Form Helper Text */
   .form-helper {
     @apply text-xs font-medium text-muted-foreground;
   }
 
+  /* Badge Text */
   .badge-text {
     @apply text-xs font-medium;
   }
 
+  /* Button Text */
   .button-text {
     @apply text-sm font-medium;
   }
+}
 
+/* =========================================
+   5. Utility Classes
+========================================= */
+
+@layer utilities {
+
+  /* Numeric Alignment */
   .numeric {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Hide Scrollbar */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =========================================
+   6. Root Application
+========================================= */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
 }
