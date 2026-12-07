@@ -1,8 +1,8 @@
 import "dotenv/config";
 
 import mongoose from "mongoose";
-import connectDB from "../config/db.js";
-import User from "../models/User.js";
+import connectDB from "../db/index.js";
+import {User} from "../models/user.model.js";
 
 const seedSuperAdmin = async () => {
     try {

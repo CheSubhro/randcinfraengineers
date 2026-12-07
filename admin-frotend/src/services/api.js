@@ -1,22 +1,29 @@
 
-import axios from 'axios';
+
+import axios from "axios";
+import useAuth from "@/hooks/useAuth";
 
 const api = axios.create({
-    baseURL: 'http://localhost:8000/api/v1',
-    withCredentials: true, 
+    baseURL: "http://localhost:8000/api",
+    withCredentials: true,
+    headers: {
+        "Content-Type": "application/json",
+    },
 });
 
 api.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem('token');
+        const token = useAuth.getState().token;
+
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
+        } else {
+            delete config.headers.Authorization;
         }
+
         return config;
     },
-    (error) => {
-        return Promise.reject(error);
-    }
+    (error) => Promise.reject(error)
 );
 
 export default api;

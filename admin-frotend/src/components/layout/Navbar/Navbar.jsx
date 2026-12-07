@@ -17,7 +17,7 @@ export default function Navbar({
 				<NavbarLeft
 					brandName="R&C Infra"
 					tagline="Building Trust, Creating Value"
-					logoUrl="/favicon.ico"
+					logoUrl="/images/rc-logo.png"
 					onToggleSidebar={onToggleSidebar}
 					onOpenMobileSidebar={onOpenMobileSidebar}
 				/>
