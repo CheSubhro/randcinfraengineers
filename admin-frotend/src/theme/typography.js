@@ -1,12 +1,28 @@
 
-// Example typography.js
-// font-family, font-size, line-height and font-weight for all text
+
 export const typography = {
-    fontFamily: "'Inter', sans-serif",
-    headingSize: '32px',
-    bodySize: '16px',
-    fontWeight: {
-      normal: 400,
-      bold: 700
-    }
+  fontFamily: {
+    sans: ["Familjen Grotesk", "sans-serif"],
+  },
+
+  fontWeight: {
+    regular: 400,
+    medium: 500,
+    semibold: 600,
+    bold: 700,
+  },
+
+  fontSize: {
+    body: "14px",
+    pageTitle: "22px",
+    sectionTitle: "16px",
+    tableHeader: "12px",
+    tableCell: "13px",
+    helper: "12px",
+  },
+
+  lineHeight: {
+    normal: 1.5,
+    heading: 1.3,
+  },
 };
