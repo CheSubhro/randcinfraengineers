@@ -1,6 +1,5 @@
 
 import React from 'react';
-import { Flex, Box } from '@chakra-ui/react';
 import { Navbar, Footer } from '../components/layout/index'; 
 
 const MainLayout = ({ children }) => {
