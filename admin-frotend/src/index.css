@@ -1,57 +1,63 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* =========================================
-   1. Global Theme Variables
-========================================= */
+/* ========================================
+   THEME COLORS - SLATE
+======================================== */
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
 
+  /* Card */
   --card: #ffffff;
   --card-foreground: #171717;
 
+  /* Popover */
   --popover: #ffffff;
   --popover-foreground: #171717;
 
-  --primary: #171717;
+  /* Primary - Slate */
+  --primary: #475569;
   --primary-foreground: #ffffff;
 
-  --secondary: #f5f5f5;
-  --secondary-foreground: #171717;
+  /* Secondary */
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
 
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
+  /* Muted */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
 
-  --accent: #f5f5f5;
-  --accent-foreground: #171717;
+  /* Accent */
+  --accent: #f1f5f9;
+  --accent-foreground: #334155;
 
+  /* Destructive */
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
 
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a3a3a3;
+  /* Border & Input */
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #64748b;
 
+  /* Radius */
   --radius: 0.625rem;
 }
 
-/* =========================================
-   2. Tailwind Theme Configuration
-========================================= */
+/* ========================================
+   TAILWIND THEME CONFIGURATION
+======================================== */
 
 @theme inline {
-  /* Typography */
   --font-sans: "Familjen Grotesk", sans-serif;
 
-  /* Border Radius */
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* Theme Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
@@ -81,9 +87,9 @@
   --color-ring: var(--ring);
 }
 
-/* =========================================
-   3. Global Base Styles
-========================================= */
+/* ========================================
+   BASE STYLES
+======================================== */
 
 @layer base {
   * {
@@ -95,7 +101,6 @@
     font-size: 14px;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
-
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -139,65 +144,53 @@
   }
 }
 
-/* =========================================
-   4. Reusable Typography Components
-========================================= */
+/* ========================================
+   COMPONENT STYLES
+======================================== */
 
 @layer components {
-
-  /* Page Heading */
   .page-title {
     @apply text-xl font-semibold tracking-tight;
   }
 
-  /* Section Heading */
   .section-title {
     @apply text-base font-semibold tracking-tight;
   }
 
-  /* Table Header */
   .table-header {
     @apply text-xs font-semibold uppercase tracking-wider;
   }
 
-  /* Table Cell */
   .table-cell {
     @apply text-[13px] font-normal;
   }
 
-  /* Form Label */
   .form-label {
     @apply text-sm font-medium;
   }
 
-  /* Form Helper Text */
   .form-helper {
     @apply text-xs font-medium text-muted-foreground;
   }
 
-  /* Badge Text */
   .badge-text {
     @apply text-xs font-medium;
   }
 
-  /* Button Text */
   .button-text {
     @apply text-sm font-medium;
   }
 }
 
-/* =========================================
-   5. Utility Classes
-========================================= */
+/* ========================================
+   CUSTOM UTILITIES
+======================================== */
 
 @layer utilities {
-
-  /* Numeric Alignment */
   .numeric {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Hide Scrollbar */
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -208,9 +201,9 @@
   }
 }
 
-/* =========================================
-   6. Root Application
-========================================= */
+/* ========================================
+   ROOT
+======================================== */
 
 #root {
   min-height: 100vh;

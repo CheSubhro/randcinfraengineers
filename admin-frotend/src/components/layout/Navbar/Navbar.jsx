@@ -121,7 +121,10 @@ export default function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button render={<Link to="/login" />}>
+            
+            <Button
+              onClick={() => navigate("/login")}
+            >
               Login
             </Button>
           )}
@@ -192,12 +195,15 @@ export default function Navbar() {
                   </Button>
                 </div>
               ) : (
-                <Button
-                  className="w-full"
-                  render={<Link to="/login" onClick={handleNavigation} />}
-                >
-                  Login
-                </Button>
+					<Button
+						className="w-full"
+						onClick={() => {
+							handleNavigation();
+							navigate("/login");
+						}}
+					>
+						Login
+					</Button>
               )}
             </div>
           </SheetContent>
