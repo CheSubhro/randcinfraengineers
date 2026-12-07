@@ -1,7 +1,9 @@
 import React from 'react'
 
-export const ConfirmModal = () => {
-  return (
-    <div>ConfirmModal</div>
-  )
+const ConfirmModal = () => {
+    return (
+        <div>ConfirmModal</div>
+    )
 }
+
+export default ConfirmModal

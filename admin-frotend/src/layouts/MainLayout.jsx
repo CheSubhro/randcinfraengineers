@@ -4,13 +4,13 @@ import { Navbar, Footer } from '../components/layout/index';
 
 const MainLayout = ({ children }) => {
     return (
-        <Flex direction="column" minH="100vh">
+        <div className="min-h-screen bg-background">
             <Navbar />
-                <Box as="main" flex="1" p={4}>
-                    {children}
-                </Box>
-            <Footer />
-        </Flex>
+
+            <main className="mx-auto w-full max-w-7xl px-4 py-6 md:px-6">
+                {children}
+            </main>
+        </div>
     );
 };
 
