@@ -1,62 +1,65 @@
-import mongoose, { Schema } from "mongoose";
-import bcrypt from "bcrypt";
 
-// Define the schema for the user
+import mongoose, { Schema } from "mongoose";
+import bcrypt from "bcryptjs";
+
+// Define the schema for the super admin user
 const userSchema = new Schema(
     {
-        // Username field
-        username: {
+        // Account key field
+        accountKey: {
             type: String,
-            required: true,
+            default: "SUPER_ADMIN",
             unique: true,
-            lowercase: true,
+            immutable: true,
+        },
+        // Name field
+        name: {
+            type: String,
+            required: [true, "Name is required"],
             trim: true,
-            index: true
+            maxlength: 100,
         },
         // Email field
         email: {
             type: String,
-            required: true,
+            required: [true, "Email is required"],
             unique: true,
             lowercase: true,
-            trim: true
-        },
-        // Full name field
-        fullName: {
-            type: String,
-            required: true,
             trim: true,
-            index: true
         },
-        // Avatar field (cloudinary URL)
-        avatar: {
-            type: String,
-            required: true
-        },
-        // Cover image field (cloudinary URL)
-        coverImage: {
-            type: String
-        },
-        // Watch history field (array of Video references)
-        watchHistory: [
-            {
-                type: Schema.Types.ObjectId,
-                ref: "Video"
-            }
-        ],
         // Password field (hashed)
         password: {
             type: String,
-            required: [true, 'Password is required']
+            required: [true, "Password is required"],
+            select: false,
         },
-        // Refresh token field
-        refreshToken: {
-            type: String
-        }
+        // Role field
+        role: {
+            type: String,
+            enum: ["super_admin"],
+            default: "super_admin",
+            immutable: true,
+        },
+        // Token version for session invalidation
+        tokenVersion: {
+            type: Number,
+            default: 0,
+        },
+        // Hashed refresh token field
+        refreshTokenHash: {
+            type: String,
+            default: null,
+            select: false,
+        },
+        // Last login timestamp
+        lastLoginAt: {
+            type: Date,
+            default: null,
+        },
     },
     // Additional options
     {
-        timestamps: true // Adds createdAt and updatedAt fields
+        timestamps: true, // Adds createdAt and updatedAt fields
     }
 );
 
@@ -64,9 +67,14 @@ const userSchema = new Schema(
 userSchema.pre("save", async function (next) {
     if (!this.isModified("password")) return next();
 
-    this.password = await bcrypt.hash(this.password, 10);
+    this.password = await bcrypt.hash(this.password, 12);
     next();
 });
+
+// Method to compare plain password with hashed password
+userSchema.methods.comparePassword = function (password) {
+    return bcrypt.compare(password, this.password);
+};
 
 // Create and export the User model
 export const User = mongoose.model("User", userSchema);
