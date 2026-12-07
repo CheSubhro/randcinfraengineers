@@ -1,23 +1,20 @@
 
-import React from 'react'
-import { BrowserRouter as Router } from 'react-router-dom'
-import { ChakraProvider, defaultSystem } from '@chakra-ui/react'
-import { ErrorBoundary } from './components/common';
-import MainLayout from './layouts/MainLayout';
+import { BrowserRouter } from "react-router-dom";
+import { ErrorBoundary } from "@/components/common";
+import MainLayout from "@/layouts/MainLayout";
 
 function App() {
     return (
-        <ChakraProvider value={defaultSystem}>
-            <Router>
-                <ErrorBoundary>
-                    <MainLayout>
-                        {/* <Home /> */}
-                        <h1>Welcome to CheSubhro's App</h1>
-                    </MainLayout>
-                </ErrorBoundary> 
-            </Router>
-        </ChakraProvider>
-    )
+        <BrowserRouter>
+            <ErrorBoundary>
+                <MainLayout>
+                    <h1 className="text-xl font-semibold tracking-tight">
+                        Welcome to Admin Panel
+                    </h1>
+                </MainLayout>
+            </ErrorBoundary>
+        </BrowserRouter>
+    );
 }
 
-export default App
+export default App;

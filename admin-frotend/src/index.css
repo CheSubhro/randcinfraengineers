@@ -1,21 +1,90 @@
+@import "tailwindcss";
+@import "tw-animate-css";
 
+/* ========================================
+   Theme Configuration
+======================================== */
 
-/* For Fonts */
+@theme {
+  --font-sans: "Familjen Grotesk", sans-serif;
+}
 
-/* src/index.css */
-@font-face {
-    font-family: 'Inter';
-    src: url('./assets/fonts/Inter-Regular.woff2') format('woff2');
+/* ========================================
+   Global Styles
+======================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-family: "Familjen Grotesk", sans-serif;
+    font-size: 14px;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Familjen Grotesk", sans-serif;
+    font-size: 14px;
     font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+    line-height: 1.5;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
 }
-  
-@font-face {
-    font-family: 'Inter';
-    src: url('./assets/fonts/Inter-Bold.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
+
+/* ========================================
+   Typography Utilities
+======================================== */
+
+@layer components {
+  .page-title {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  .section-title {
+    @apply text-base font-semibold tracking-tight;
+  }
+
+  .table-header {
+    @apply text-xs font-semibold uppercase tracking-wider;
+  }
+
+  .table-cell {
+    @apply text-[13px] font-normal;
+  }
+
+  .form-label {
+    @apply text-sm font-medium;
+  }
+
+  .form-helper {
+    @apply text-xs font-medium text-muted-foreground;
+  }
+
+  .badge-text {
+    @apply text-xs font-medium;
+  }
+
+  .button-text {
+    @apply text-sm font-medium;
+  }
+
+  .numeric {
+    font-variant-numeric: tabular-nums;
+  }
 }
- 
