@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "@/layouts/MainLayout";
@@ -5,6 +6,7 @@ import Login from "@/pages/Login";
 import Profile from "@/pages/Profile";
 import ChangePassword from "@/pages/ChangePassword";
 import Categories from "@/pages/Categories";
+import Posts from "@/pages/Posts";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -33,6 +35,7 @@ function App() {
                     <Route path="/profile" element={withLayout(<Profile />)} />
                     <Route path="/change-password" element={withLayout(<ChangePassword />)} />
                     <Route path="/categories" element={withLayout(<Categories />)} />
+                    <Route path="/posts" element={withLayout(<Posts />)} />
 
                     {/* Redirects & Fallback */}
                     <Route path="/" element={<Navigate to="/login" replace />} />
