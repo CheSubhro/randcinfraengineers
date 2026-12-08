@@ -6,6 +6,7 @@ import morgan from "morgan";
 
 import authRoutes from "./routes/auth.routes.js";
 import categoryRoutes from "./routes/category.routes.js";
+import postRoutes from "./routes/post.routes.js";
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.get("/api/health", (req, res) => {
 // Routes declaration
 app.use("/api/auth", authRoutes);
 app.use("/api/categories", categoryRoutes);
+app.use("/api/posts", postRoutes);
 
 // 404 handler
 app.use((req, res) => {
