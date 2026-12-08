@@ -4,6 +4,7 @@ import MainLayout from "@/layouts/MainLayout";
 import Login from "@/pages/Login";
 import Profile from "@/pages/Profile";
 import ChangePassword from "@/pages/ChangePassword";
+import Categories from "@/pages/Categories";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -31,6 +32,7 @@ function App() {
                     <Route path="/dashboard" element={withLayout(<DashboardHome />)} />
                     <Route path="/profile" element={withLayout(<Profile />)} />
                     <Route path="/change-password" element={withLayout(<ChangePassword />)} />
+                    <Route path="/categories" element={withLayout(<Categories />)} />
 
                     {/* Redirects & Fallback */}
                     <Route path="/" element={<Navigate to="/login" replace />} />
