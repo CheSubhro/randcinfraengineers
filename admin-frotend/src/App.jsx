@@ -7,6 +7,7 @@ import Profile from "@/pages/Profile";
 import ChangePassword from "@/pages/ChangePassword";
 import Categories from "@/pages/Categories";
 import Posts from "@/pages/Posts";
+import PostForm from "@/pages/PostForm";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -35,7 +36,11 @@ function App() {
                     <Route path="/profile" element={withLayout(<Profile />)} />
                     <Route path="/change-password" element={withLayout(<ChangePassword />)} />
                     <Route path="/categories" element={withLayout(<Categories />)} />
+
+                    {/* Posts Routes */}
                     <Route path="/posts" element={withLayout(<Posts />)} />
+                    <Route path="/posts/new" element={withLayout(<PostForm />)} />
+                    <Route path="/posts/:id/edit" element={withLayout(<PostForm />)} />
 
                     {/* Redirects & Fallback */}
                     <Route path="/" element={<Navigate to="/login" replace />} />
