@@ -1,149 +1,236 @@
-
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
     LayoutDashboard,
-    ChartColumn,
+    FileText,
+    FilePlus2,
+    List,
+    FolderTree,
+    Tags,
+    Image as ImageIcon,
+    MessageSquare,
+    Mail,
+    FileCode2,
+    Navigation,
+    Briefcase,
+    FileUser,
+    ClipboardList,
+    LineChart,
     Settings,
     UserRound,
     ChevronDown,
-    Users,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
-const MENU_ITEMS = [
+const NAV_SECTIONS = [
     {
-        title: "Dashboard",
-        path: "/dashboard",
-        icon: LayoutDashboard,
-    },
-    {
-        title: "Users Management",
-        path: "/users",
-        icon: Users,
-        children: [
+        label: "Content",
+        items: [
             {
-                title: "All Users",
-                path: "/users",
-                icon: Users,
+                title: "Dashboard",
+                path: "/dashboard",
+                icon: LayoutDashboard,
+                end: true,
+            },
+            {
+                title: "Posts",
+                path: "/posts",
+                icon: FileText,
+                children: [
+                    {
+                        title: "All Posts",
+                        path: "/posts",
+                        icon: List,
+                        end: true,
+                    },
+                    {
+                        title: "Add New Post",
+                        path: "/posts/new",
+                        icon: FilePlus2,
+                    },
+                ],
+            },
+            {
+                title: "Categories",
+                path: "/categories",
+                icon: FolderTree,
+            },
+            {
+                title: "Tags",
+                path: "/tags",
+                icon: Tags,
+            },
+            {
+                title: "Media Library",
+                path: "/media",
+                icon: ImageIcon,
             },
         ],
     },
     {
-        title: "Reports",
-        path: "/reports",
-        icon: ChartColumn,
+        label: "Audience & Site",
+        items: [
+            {
+                title: "Comments",
+                path: "/comments",
+                icon: MessageSquare,
+            },
+            {
+                title: "Subscribers",
+                path: "/subscribers",
+                icon: Mail,
+            },
+            {
+                title: "Careers",
+                path: "/careers",
+                icon: Briefcase,
+                children: [
+                    {
+                        title: "Applications",
+                        path: "/careers/applications",
+                        icon: FileUser,
+                        end: true,
+                    },
+                    {
+                        title: "Job Openings",
+                        path: "/careers/jobs",
+                        icon: ClipboardList,
+                    },
+                ],
+            },
+            {
+                title: "Pages",
+                path: "/pages",
+                icon: FileCode2,
+            },
+            {
+                title: "Menus",
+                path: "/menus",
+                icon: Navigation,
+            },
+        ],
     },
-];
-
-const PREFERENCE_ITEMS = [
     {
-        title: "Settings",
-        path: "/settings",
-        icon: Settings,
-    },
-    {
-        title: "My Profile",
-        path: "/profile",
-        icon: UserRound,
+        label: "System",
+        items: [
+            {
+                title: "SEO & Analytics",
+                path: "/seo-analytics",
+                icon: LineChart,
+            },
+            {
+                title: "Settings",
+                path: "/settings",
+                icon: Settings,
+            },
+            {
+                title: "My Profile",
+                path: "/profile",
+                icon: UserRound,
+            },
+        ],
     },
 ];
 
 export default function SidebarMenu({
     collapsed = false,
-    mobile = false,
     onNavigate,
 }) {
     const location = useLocation();
-    const [usersOpen, setUsersOpen] = useState(false);
+    const [openMenus, setOpenMenus] = useState({});
 
-    const isUsersActive = location.pathname.startsWith("/users");
+    const toggleMenu = (title) => {
+        setOpenMenus((prev) => ({ ...prev, [title]: !prev[title] }));
+    };
 
-    const linkClass = (isActive) =>
+    const isParentActive = (item) =>
+        item.children?.some((child) => location.pathname.startsWith(child.path)) ||
+        location.pathname.startsWith(item.path);
+
+    const baseLinkClass = (isActive) =>
         cn(
-            "flex h-10 items-center gap-3 rounded-lg px-3 text-[14px] font-medium transition-colors",
+            "flex h-9 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium transition-colors",
             isActive
-                ? "bg-slate-700 text-white"
-                : "text-slate-800 hover:bg-slate-300 hover:text-slate-950",
+                ? "bg-slate-800 text-white shadow-xs"
+                : "text-slate-700 hover:bg-slate-200/80 hover:text-slate-950",
             collapsed && "justify-center px-0"
         );
 
-    const renderLink = (item) => {
+    const renderSingleLink = (item) => {
         const Icon = item.icon;
 
         return (
             <NavLink
                 key={item.path}
                 to={item.path}
-                end={item.path === "/dashboard"}
+                end={item.end}
                 onClick={onNavigate}
                 title={collapsed ? item.title : undefined}
-                className={({ isActive }) => linkClass(isActive)}
+                className={({ isActive }) => baseLinkClass(isActive)}
             >
                 <Icon className="size-[18px] shrink-0" />
-                {!collapsed && <span>{item.title}</span>}
+                {!collapsed && <span className="truncate">{item.title}</span>}
             </NavLink>
         );
     };
 
     return (
-        <div className="flex-1 space-y-6 overflow-y-auto px-3 py-3">
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+            {NAV_SECTIONS.map((section) => (
+                <div key={section.label} className="space-y-1">
+                    {!collapsed && (
+                        <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            {section.label}
+                        </p>
+                    )}
 
-            {/* Main Navigation */}
-            <div className="space-y-1">
-                {MENU_ITEMS.map((item) => {
-                    if (item.children) {
+                    {section.items.map((item) => {
+                        if (!item.children) {
+                            return renderSingleLink(item);
+                        }
+
                         const Icon = item.icon;
+                        const active = isParentActive(item);
+                        const isOpen = openMenus[item.title] ?? active;
 
                         return (
                             <div key={item.title} className="space-y-1">
-
-                                {/* Collapsed Users Menu */}
                                 {collapsed ? (
                                     <Link
                                         to={item.path}
                                         title={item.title}
                                         onClick={onNavigate}
-                                        className={cn(
-                                            "flex h-10 items-center justify-center rounded-lg transition-colors",
-                                            isUsersActive
-                                                ? "bg-slate-700 text-white"
-                                                : "text-slate-800 hover:bg-slate-300 hover:text-slate-950"
-                                        )}
+                                        className={baseLinkClass(active)}
                                     >
                                         <Icon className="size-[18px]" />
                                     </Link>
                                 ) : (
-                                    /* Expanded Users Menu */
                                     <button
                                         type="button"
-                                        onClick={() => setUsersOpen((current) => !current)}
+                                        onClick={() => toggleMenu(item.title)}
                                         className={cn(
-                                            "flex h-10 w-full items-center gap-3 rounded-lg px-3 text-[14px] font-medium transition-colors",
-                                            isUsersActive
-                                                ? "text-slate-900"
-                                                : "text-slate-800 hover:bg-slate-300 hover:text-slate-950"
+                                            "flex h-9 w-full items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium transition-colors",
+                                            active
+                                                ? "bg-slate-200/70 text-slate-950"
+                                                : "text-slate-700 hover:bg-slate-200/80 hover:text-slate-950"
                                         )}
                                     >
                                         <Icon className="size-[18px] shrink-0" />
-
-                                        <span className="flex-1 text-left">
+                                        <span className="flex-1 truncate text-left">
                                             {item.title}
                                         </span>
-
                                         <ChevronDown
                                             className={cn(
-                                                "size-4 transition-transform",
-                                                (usersOpen || isUsersActive) && "rotate-180"
+                                                "size-4 text-slate-500 transition-transform duration-200",
+                                                isOpen && "rotate-180"
                                             )}
                                         />
                                     </button>
                                 )}
 
-                                {/* Users Submenu */}
-                                {!collapsed && (usersOpen || isUsersActive) && (
-                                    <div className="ml-5 space-y-1 border-l border-slate-400 pl-3">
+                                {!collapsed && isOpen && (
+                                    <div className="ml-4 space-y-1 border-l border-slate-300 pl-3">
                                         {item.children.map((child) => {
                                             const ChildIcon = child.icon;
 
@@ -151,19 +238,19 @@ export default function SidebarMenu({
                                                 <NavLink
                                                     key={child.path}
                                                     to={child.path}
-                                                    end
+                                                    end={child.end}
                                                     onClick={onNavigate}
                                                     className={({ isActive }) =>
                                                         cn(
-                                                            "flex h-9 items-center gap-2 rounded-md px-3 text-[13px] font-medium transition-colors",
+                                                            "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-[13px] font-medium transition-colors",
                                                             isActive
-                                                                ? "bg-slate-700 text-white"
-                                                                : "text-slate-700 hover:bg-slate-300 hover:text-slate-950"
+                                                                ? "bg-slate-800 text-white"
+                                                                : "text-slate-600 hover:bg-slate-200/80 hover:text-slate-950"
                                                         )
                                                     }
                                                 >
-                                                    <ChildIcon className="size-4 shrink-0" />
-                                                    <span>{child.title}</span>
+                                                    <ChildIcon className="size-3.5 shrink-0" />
+                                                    <span className="truncate">{child.title}</span>
                                                 </NavLink>
                                             );
                                         })}
@@ -171,22 +258,9 @@ export default function SidebarMenu({
                                 )}
                             </div>
                         );
-                    }
-
-                    return renderLink(item);
-                })}
-            </div>
-
-            {/* Preferences */}
-            <div className="space-y-2">
-                {!collapsed && (
-                    <p className="px-2 text-[13px] font-semibold uppercase tracking-wider text-slate-600">
-                        Preferences
-                    </p>
-                )}
-
-                {PREFERENCE_ITEMS.map(renderLink)}
-            </div>
-        </div>
+                    })}
+                </div>
+            ))}
+        </nav>
     );
 }
