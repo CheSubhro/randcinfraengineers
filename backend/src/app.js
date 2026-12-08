@@ -4,15 +4,18 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
 
+import authRoutes from "./routes/auth.routes.js";
+import categoryRoutes from "./routes/category.routes.js";
+
 const app = express();
 
 app.use(helmet());
 
 app.use(
-  cors({
-    origin: process.env.CORS_ORIGIN,
-    credentials: true,
-  })
+    cors({
+        origin: process.env.CORS_ORIGIN,
+        credentials: true,
+    })
 );
 
 app.use(express.json({ limit: "10kb" }));
@@ -23,7 +26,7 @@ if (process.env.NODE_ENV === "development") {
     app.use(morgan("dev"));
 }
 
-//health check
+// Health check
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -31,13 +34,11 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-//routes import
-import authRoutes from "./routes/auth.routes.js";
-
-//routes declaration
+// Routes declaration
 app.use("/api/auth", authRoutes);
+app.use("/api/categories", categoryRoutes);
 
-//404 handler
+// 404 handler
 app.use((req, res) => {
     res.status(404).json({
         success: false,
@@ -45,7 +46,7 @@ app.use((req, res) => {
     });
 });
 
-//global error handler
+// Global error handler
 app.use((error, req, res, next) => {
     console.error(error);
 
