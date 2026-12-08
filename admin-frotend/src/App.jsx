@@ -1,42 +1,42 @@
-
-
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import MainLayout from "@/layouts/MainLayout";
 import Login from "@/pages/Login";
 import Profile from "@/pages/Profile";
+import ChangePassword from "@/pages/ChangePassword";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import AuthInitializer from "@/components/auth/AuthInitializer";
+
+const withLayout = (Component) => (
+    <ProtectedRoute>
+        <MainLayout>{Component}</MainLayout>
+    </ProtectedRoute>
+);
+
+const DashboardHome = () => (
+    <h1 className="text-xl font-semibold tracking-tight">
+        Welcome to Admin Panel
+    </h1>
+);
 
 function App() {
     return (
         <BrowserRouter>
-            <Routes>
-                {/* Public Route */}
-                <Route path="/login" element={<Login />} />
+            <AuthInitializer>
+                <Routes>
+                    {/* Public Route */}
+                    <Route path="/login" element={<Login />} />
 
-                {/* Dashboard Layout */}
-                <Route
-                path="/dashboard"
-                element={
-                    <MainLayout>
-                    <h1 className="text-xl font-semibold tracking-tight">
-                        Welcome to Admin Panel
-                    </h1>
-                    </MainLayout>
-                }
-                />
-                <Route path="/profile" element={
-                        <MainLayout>
-                            <Profile />
-                        </MainLayout>
-                    }
-                />
+                    {/* Protected Routes */}
+                    <Route path="/dashboard" element={withLayout(<DashboardHome />)} />
+                    <Route path="/profile" element={withLayout(<Profile />)} />
+                    <Route path="/change-password" element={withLayout(<ChangePassword />)} />
 
-                {/* Default Route */}
-                <Route path="/" element={<Navigate to="/login" replace />} />
-
-                {/* Not Found */}
-                <Route path="*" element={<Navigate to="/login" replace />} />
-            </Routes>
+                    {/* Redirects & Fallback */}
+                    <Route path="/" element={<Navigate to="/login" replace />} />
+                    <Route path="*" element={<Navigate to="/login" replace />} />
+                </Routes>
+            </AuthInitializer>
         </BrowserRouter>
     );
 }

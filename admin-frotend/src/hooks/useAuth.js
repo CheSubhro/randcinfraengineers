@@ -2,40 +2,41 @@
 import { create } from "zustand";
 
 const useAuth = create((set) => ({
-	user: null,
-	token: null,
-	isAuthenticated: false,
+    user: null,
+    token: null,
+    isAuthenticated: false,
+    isInitialized: false,
 
-	// Store authentication session in memory
-	setAuth: (user, token) => {
-		set({
-		user,
-		token,
-		isAuthenticated: Boolean(token),
-		});
-	},
+    setAuth: (user, token) =>
+        set({
+            user,
+            token,
+            isAuthenticated: Boolean(user && token),
+            isInitialized: true,
+        }),
 
-	// Update access token
-	setToken: (token) => {
-		set({
-		token,
-		isAuthenticated: Boolean(token),
-		});
-	},
+    setToken: (token) =>
+        set({
+            token,
+            isAuthenticated: Boolean(token),
+        }),
 
-	// Update admin information
-	setUser: (user) => {
-		set({ user });
-	},
+    setUser: (user) =>
+        set({
+            user,
+            isAuthenticated: Boolean(user),
+        }),
 
-	// Clear authentication session
-	logout: () => {
-		set({
-		user: null,
-		token: null,
-		isAuthenticated: false,
-		});
-	},
+    setInitialized: (value) =>
+        set({ isInitialized: value }),
+
+    logout: () =>
+        set({
+            user: null,
+            token: null,
+            isAuthenticated: false,
+            isInitialized: true,
+        }),
 }));
 
 export default useAuth;

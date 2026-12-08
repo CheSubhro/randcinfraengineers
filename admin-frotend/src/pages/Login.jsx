@@ -1,21 +1,20 @@
-
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useNavigate, useLocation } from "react-router-dom";
 
 import LoginForm from "@/features/auth/LoginForm";
 import { login } from "@/store/authSlice";
 import useAuth from "@/hooks/useAuth";
 
 export default function Login() {
-
 	const navigate = useNavigate();
+	const location = useLocation();
 
-	const isAuthenticated = useAuth(
-		(state) => state.isAuthenticated
-	);
+	const isAuthenticated = useAuth((state) => state.isAuthenticated);
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState("");
+
+	const successMessage = location.state?.message;
 
 	if (isAuthenticated) {
 		return <Navigate to="/dashboard" replace />;
@@ -71,31 +70,37 @@ export default function Login() {
 				</div>
 
 				<div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/60 sm:p-8">
-				<div className="mb-7">
-					<h2 className="text-2xl font-bold tracking-tight text-slate-900">
-					Welcome Back
-					</h2>
+					<div className="mb-7">
+						<h2 className="text-2xl font-bold tracking-tight text-slate-900">
+							Welcome Back
+						</h2>
 
-					<p className="mt-2 text-sm leading-relaxed text-slate-600">
-					Sign in to access your administration dashboard.
-					</p>
-				</div>
+						<p className="mt-2 text-sm leading-relaxed text-slate-600">
+							Sign in to access your administration dashboard.
+						</p>
+					</div>
 
-				<LoginForm
-					onSubmit={handleLogin}
-					isLoading={isLoading}
-					error={error}
-				/>
+					{successMessage && (
+						<div className="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+							{successMessage}
+						</div>
+					)}
 
-				<div className="mt-7 border-t border-slate-200 pt-5">
-					<p className="text-center text-xs font-medium text-slate-500">
-					Authorized personnel only
-					</p>
-				</div>
+					<LoginForm
+						onSubmit={handleLogin}
+						isLoading={isLoading}
+						error={error}
+					/>
+
+					<div className="mt-7 border-t border-slate-200 pt-5">
+						<p className="text-center text-xs font-medium text-slate-500">
+							Authorized personnel only
+						</p>
+					</div>
 				</div>
 
 				<p className="mt-6 text-center text-xs font-medium text-slate-500">
-				© {new Date().getFullYear()} R&C Infra. All rights reserved.
+					© {new Date().getFullYear()} R&C Infra. All rights reserved.
 				</p>
 			</div>
 		</main>

@@ -12,7 +12,6 @@ import useAuth from "@/hooks/useAuth";
 // Admin Login
 export const login = async (credentials) => {
     const response = await loginAdmin(credentials);
-
     const { admin, accessToken } = response.data;
 
     useAuth.getState().setAuth(admin, accessToken);
@@ -20,10 +19,9 @@ export const login = async (credentials) => {
     return response;
 };
 
-// Refresh Session
+// Restore Session
 export const refreshSession = async () => {
     const response = await refreshAccessToken();
-
     const { accessToken } = response.data;
 
     useAuth.getState().setToken(accessToken);
@@ -34,7 +32,6 @@ export const refreshSession = async () => {
 // Get Admin Profile
 export const fetchAdminProfile = async () => {
     const response = await getAdminProfile();
-
     const { admin } = response.data;
 
     useAuth.getState().setUser(admin);
