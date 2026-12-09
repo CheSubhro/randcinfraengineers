@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { cloudinary } from "../utils/Cloudinary.js";
-import {ApiError} from "../utils/ApiError.js";
+import { ApiError } from "../utils/ApiError.js";
 
 const CATEGORY_IMAGE_FOLDER = "randc/categories";
 

@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
-import {Category} from "../models/category.model.js";
-import {ApiError} from "../utils/ApiError.js";
+import { Category } from "../models/category.model.js";
+import { ApiError } from "../utils/ApiError.js";
 import {
     uploadCategoryImageToCloudinary,
     deleteCategoryImageFromCloudinary,

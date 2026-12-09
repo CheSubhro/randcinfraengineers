@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { cloudinary } from "../utils/Cloudinary.js";
-import {ApiError} from "../utils/ApiError.js";
+import { ApiError } from "../utils/ApiError.js";
 
 export const uploadPostImageService = async (file) => {
     if (!file) return null;
