@@ -61,11 +61,6 @@ const NAV_SECTIONS = [
                 path: "/tags",
                 icon: Tags,
             },
-            {
-                title: "Media Library",
-                path: "/media",
-                icon: ImageIcon,
-            },
         ],
     },
     {
