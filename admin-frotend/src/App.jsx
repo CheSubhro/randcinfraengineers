@@ -8,6 +8,8 @@ import Categories from "@/pages/Categories";
 import Posts from "@/pages/Posts";
 import PostForm from "@/pages/PostForm";
 import Tags from "@/pages/Tags";
+import Pages from "@/pages/Pages";
+import PageForm from "@/pages/PageForm";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -42,6 +44,11 @@ function App() {
                     <Route path="/posts" element={withLayout(<Posts />)} />
                     <Route path="/posts/new" element={withLayout(<PostForm />)} />
                     <Route path="/posts/:id/edit" element={withLayout(<PostForm />)} />
+
+                    {/* Pages Routes */}
+                    <Route path="/pages" element={withLayout(<Pages />)} />
+                    <Route path="/pages/new" element={withLayout(<PageForm />)} />
+                    <Route path="/pages/:id/edit" element={withLayout(<PageForm />)} />
 
                     {/* Redirects & Fallback */}
                     <Route path="/" element={<Navigate to="/login" replace />} />
