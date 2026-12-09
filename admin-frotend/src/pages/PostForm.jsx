@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -40,6 +39,7 @@ import {
     SelectValue,
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import TagSelector from "@/components/tags/TagSelector";
 
 const EMPTY_CONTENT = {
     type: "doc",
@@ -97,7 +97,8 @@ export default function PostForm() {
 
     const [metaTitle, setMetaTitle] = useState("");
     const [metaDescription, setMetaDescription] = useState("");
-    const [tags, setTags] = useState("");
+    const [selectedTagIds, setSelectedTagIds] = useState([]);
+    const [initialTags, setInitialTags] = useState([]);
 
     const [imageFile, setImageFile] = useState(null);
     const [imagePreview, setImagePreview] = useState("");
@@ -156,13 +157,21 @@ export default function PostForm() {
                         )
                     );
 
+                    const postTags = Array.isArray(post.tags) ? post.tags : [];
+
+                    setInitialTags(postTags);
+                    setSelectedTagIds(
+                        postTags.map((tag) =>
+                            String(typeof tag === "string" ? tag : tag.id || tag._id)
+                        )
+                    );
+
                     setStatus(post.status || "draft");
                     setScheduledAt(toLocalDateTime(post.scheduledAt));
                     setIsFeatured(Boolean(post.isFeatured));
 
                     setMetaTitle(post.metaTitle || "");
                     setMetaDescription(post.metaDescription || "");
-                    setTags((post.tags || []).join(", "));
 
                     setImagePreview(post.featuredImage || "");
                 }
@@ -275,13 +284,7 @@ export default function PostForm() {
             formData.append("isFeatured", String(isFeatured));
             formData.append("metaTitle", metaTitle.trim());
             formData.append("metaDescription", metaDescription.trim());
-
-            const tagList = tags
-                .split(",")
-                .map((tag) => tag.trim())
-                .filter(Boolean);
-
-            formData.append("tags", JSON.stringify(tagList));
+            formData.append("tags", JSON.stringify(selectedTagIds));
 
             if (status === "scheduled") {
                 formData.append("scheduledAt", scheduledDate);
@@ -473,15 +476,17 @@ export default function PostForm() {
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="post-tags">Tags</Label>
-                                <Input
-                                    id="post-tags"
-                                    value={tags}
-                                    onChange={(event) => setTags(event.target.value)}
-                                    placeholder="Infrastructure, Construction, Projects"
+                                <Label>Post Tags</Label>
+
+                                <TagSelector
+                                    value={selectedTagIds}
+                                    onChange={setSelectedTagIds}
+                                    initialTags={initialTags}
+                                    disabled={saving}
                                 />
-                                <p className="text-xs text-slate-500">
-                                    Separate tags with commas. Maximum 15 tags.
+
+                                <p className="text-xs text-muted-foreground">
+                                    Select relevant tags to help organize and discover this post.
                                 </p>
                             </div>
                         </CardContent>
