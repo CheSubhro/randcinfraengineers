@@ -94,8 +94,20 @@ const postSchema = new Schema(
         },
         // Searchable topic tags
         tags: {
-            type: [String],
+            type: [
+                {
+                    type: Schema.Types.ObjectId,
+                    ref: "Tag",
+                },
+            ],
             default: [],
+            validate: {
+                validator: (tags) =>
+                    tags.length <= 10 &&
+                    new Set(tags.map((tag) => tag.toString())).size ===
+                        tags.length,
+                message: "A post can have up to 10 unique tags",
+            },
         },
     },
     // Additional schema options

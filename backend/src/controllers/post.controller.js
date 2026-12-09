@@ -16,7 +16,7 @@ import { ApiResponse } from "../utils/ApiResponse.js";
 const parseMultipartBody = (body) => {
     const parsed = { ...body };
 
-    const jsonFields = ["categories", "content", "tags"];
+    const jsonFields = ["categories", "content"];
 
     for (const field of jsonFields) {
         if (typeof parsed[field] === "string") {
@@ -28,6 +28,14 @@ const parseMultipartBody = (body) => {
                     `Invalid ${field} format`
                 );
             }
+        }
+    }
+
+    if (typeof parsed.tags === "string") {
+        try {
+            parsed.tags = JSON.parse(parsed.tags);
+        } catch {
+            throw new ApiError(HttpStatus.BAD_REQUEST, "Invalid tags format");
         }
     }
 
@@ -66,11 +74,15 @@ const createPost = asyncHandler(async (req, res) => {
 
     const post = await createPostService(payload, req.file, req.admin._id);
 
-    res.status(201).json({
-        success: true,
-        message: "Post created successfully",
-        data: post,
-    });
+    return res
+        .status(HttpStatus.CREATED)
+        .json(
+            new ApiResponse(
+                HttpStatus.CREATED,
+                post,
+                "Post created successfully"
+            )
+        );
 });
 
 // GET ALL POSTS

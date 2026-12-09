@@ -20,9 +20,13 @@ const slugSchema = z
     );
 
 const tagsSchema = z
-    .array(z.string().trim().min(1).max(40))
-    .max(15)
-    .default([]);
+    .array(z.string().regex(/^[0-9a-fA-F]{24}$/, "Invalid tag ID"))
+    .max(10, "A post can have a maximum of 10 tags")
+    .default([])
+    .refine(
+        (tags) => new Set(tags).size === tags.length,
+        "Duplicate tags are not allowed"
+    );
 
 const categoriesSchema = z
     .array(objectIdSchema)
@@ -44,7 +48,7 @@ const basePostSchema = {
     scheduledAt: z.string().datetime().nullable().optional(),
     metaTitle: z.string().trim().max(180).optional().default(""),
     metaDescription: z.string().trim().max(300).optional().default(""),
-    tags: tagsSchema,
+    tags: tagsSchema.optional(),
 };
 
 export const createPostSchema = z
