@@ -14,6 +14,7 @@ import JobOpenings from "@/pages/JobOpenings";
 import JobOpeningForm from "@/pages/JobOpeningForm";
 import Applications from "@/pages/Applications";
 import ApplicationDetails from "@/pages/ApplicationDetails";
+import Subscribers from "@/pages/Subscribers";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -43,6 +44,7 @@ function App() {
                     <Route path="/change-password" element={withLayout(<ChangePassword />)} />
                     <Route path="/categories" element={withLayout(<Categories />)} />
                     <Route path="/tags" element={withLayout(<Tags />)} />
+                    <Route path="/subscribers" element={withLayout(<Subscribers />)} />
 
                     {/* Posts Routes */}
                     <Route path="/posts" element={withLayout(<Posts />)} />
