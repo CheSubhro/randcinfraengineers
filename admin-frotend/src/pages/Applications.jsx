@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -78,6 +77,8 @@ const getPayload = (response) => {
     return body?.data ?? body;
 };
 
+const getApplicationId = (application) => application?._id ?? application?.id;
+
 export default function Applications() {
     const [applications, setApplications] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -151,18 +152,19 @@ export default function Applications() {
     };
 
     const handleDelete = async (application) => {
+        const applicationId = getApplicationId(application);
         const confirmed = window.confirm(
             `Delete application from ${application.applicantName}? This action cannot be undone.`
         );
 
-        if (!confirmed) return;
+        if (!confirmed || !applicationId) return;
 
         try {
-            setActionLoading(application._id);
+            setActionLoading(applicationId);
             setError("");
             setSuccess("");
 
-            await deleteJobApplication(application._id);
+            await deleteJobApplication(applicationId);
 
             setSuccess("Application deleted successfully.");
 
@@ -309,87 +311,94 @@ export default function Applications() {
                                         </TableCell>
                                     </TableRow>
                                 ) : (
-                                    applications.map((application) => (
-                                        <TableRow key={application._id}>
-                                            <TableCell>
-                                                <div className="flex items-center gap-3">
-                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted">
-                                                        <UserRound className="h-4 w-4 text-muted-foreground" />
+                                    applications.map((application, index) => {
+                                        const applicationId = getApplicationId(application);
+                                        const rowKey =
+                                            applicationId ??
+                                            `${application.email ?? "app"}-${index}`;
+
+                                        return (
+                                            <TableRow key={rowKey}>
+                                                <TableCell>
+                                                    <div className="flex items-center gap-3">
+                                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted">
+                                                            <UserRound className="h-4 w-4 text-muted-foreground" />
+                                                        </div>
+
+                                                        <div className="min-w-0">
+                                                            <p className="font-medium">
+                                                                {application.applicantName}
+                                                            </p>
+                                                            <p className="max-w-52 truncate text-xs text-muted-foreground">
+                                                                {application.email}
+                                                            </p>
+                                                            <p className="text-xs text-muted-foreground">
+                                                                {application.phone}
+                                                            </p>
+                                                        </div>
                                                     </div>
+                                                </TableCell>
 
-                                                    <div className="min-w-0">
-                                                        <p className="font-medium">
-                                                            {application.applicantName}
-                                                        </p>
-                                                        <p className="max-w-52 truncate text-xs text-muted-foreground">
-                                                            {application.email}
-                                                        </p>
-                                                        <p className="text-xs text-muted-foreground">
-                                                            {application.phone}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </TableCell>
+                                                <TableCell>
+                                                    <p className="max-w-52 truncate font-medium">
+                                                        {application.jobId?.title || "Job unavailable"}
+                                                    </p>
+                                                    <p className="text-xs text-muted-foreground">
+                                                        {application.jobId?.department || ""}
+                                                    </p>
+                                                </TableCell>
 
-                                            <TableCell>
-                                                <p className="max-w-52 truncate font-medium">
-                                                    {application.jobId?.title || "Job unavailable"}
-                                                </p>
-                                                <p className="text-xs text-muted-foreground">
-                                                    {application.jobId?.department || ""}
-                                                </p>
-                                            </TableCell>
+                                                <TableCell className="whitespace-nowrap text-sm">
+                                                    {formatDate(application.createdAt)}
+                                                </TableCell>
 
-                                            <TableCell className="whitespace-nowrap text-sm">
-                                                {formatDate(application.createdAt)}
-                                            </TableCell>
-
-                                            <TableCell>
-                                                <Badge
-                                                    className={
-                                                        STATUS_STYLES[application.status] ||
-                                                        "bg-muted text-foreground"
-                                                    }
-                                                >
-                                                    {formatStatus(application.status)}
-                                                </Badge>
-                                            </TableCell>
-
-                                            <TableCell>
-                                                <div className="flex justify-end gap-2">
-                                                    <Button
-                                                        nativeButton={false}
-                                                        render={
-                                                            <Link
-                                                                to={`/careers/applications/${application._id}`}
-                                                            />
-                                                        }
-                                                        size="icon"
-                                                        variant="outline"
-                                                        title="View application"
-                                                    >
-                                                        <Eye className="h-4 w-4" />
-                                                    </Button>
-
-                                                    <Button
-                                                        type="button"
-                                                        size="icon"
-                                                        variant="outline"
-                                                        className="text-destructive hover:text-destructive"
-                                                        title="Delete application"
-                                                        disabled={
-                                                            actionLoading === application._id
-                                                        }
-                                                        onClick={() =>
-                                                            handleDelete(application)
+                                                <TableCell>
+                                                    <Badge
+                                                        className={
+                                                            STATUS_STYLES[application.status] ||
+                                                            "bg-muted text-foreground"
                                                         }
                                                     >
-                                                        <Trash2 className="h-4 w-4" />
-                                                    </Button>
-                                                </div>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))
+                                                        {formatStatus(application.status)}
+                                                    </Badge>
+                                                </TableCell>
+
+                                                <TableCell>
+                                                    <div className="flex justify-end gap-2">
+                                                        <Button
+                                                            nativeButton={false}
+                                                            render={
+                                                                <Link
+                                                                    to={`/careers/applications/${applicationId}`}
+                                                                />
+                                                            }
+                                                            size="icon"
+                                                            variant="outline"
+                                                            title="View application"
+                                                        >
+                                                            <Eye className="h-4 w-4" />
+                                                        </Button>
+
+                                                        <Button
+                                                            type="button"
+                                                            size="icon"
+                                                            variant="outline"
+                                                            className="text-destructive hover:text-destructive"
+                                                            title="Delete application"
+                                                            disabled={
+                                                                actionLoading === applicationId
+                                                            }
+                                                            onClick={() =>
+                                                                handleDelete(application)
+                                                            }
+                                                        >
+                                                            <Trash2 className="h-4 w-4" />
+                                                        </Button>
+                                                    </div>
+                                                </TableCell>
+                                            </TableRow>
+                                        );
+                                    })
                                 )}
                             </TableBody>
                         </Table>
