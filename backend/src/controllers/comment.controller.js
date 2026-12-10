@@ -138,7 +138,6 @@ const deleteComment = asyncHandler(async (req, res) => {
         );
 });
 
-
 const getPublicComments = asyncHandler(async (req, res) => {
     const query = validatePayload(publicCommentQuerySchema, req.query);
 
