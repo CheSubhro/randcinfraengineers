@@ -12,6 +12,8 @@ import Pages from "@/pages/Pages";
 import PageForm from "@/pages/PageForm";
 import JobOpenings from "@/pages/JobOpenings";
 import JobOpeningForm from "@/pages/JobOpeningForm";
+import Applications from "@/pages/Applications";
+import ApplicationDetails from "@/pages/ApplicationDetails";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -56,6 +58,8 @@ function App() {
                     <Route path="/careers/jobs" element={withLayout(<JobOpenings />)} />
                     <Route path="/careers/jobs/new" element={withLayout(<JobOpeningForm />)} />
                     <Route path="/careers/jobs/:id/edit" element={withLayout(<JobOpeningForm />)} />
+                    <Route path="/careers/applications" element={withLayout(<Applications />)} />
+                    <Route path="/careers/applications/:id" element={withLayout(<ApplicationDetails />)} />
 
                     {/* Redirects & Fallback */}
                     <Route path="/" element={<Navigate to="/login" replace />} />
