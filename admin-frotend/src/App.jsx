@@ -10,6 +10,7 @@ import PostForm from "@/pages/PostForm";
 import Tags from "@/pages/Tags";
 import Pages from "@/pages/Pages";
 import PageForm from "@/pages/PageForm";
+import JobOpenings from "@/pages/JobOpenings";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -49,6 +50,9 @@ function App() {
                     <Route path="/pages" element={withLayout(<Pages />)} />
                     <Route path="/pages/new" element={withLayout(<PageForm />)} />
                     <Route path="/pages/:id/edit" element={withLayout(<PageForm />)} />
+
+                    {/* Careers Routes */}
+                    <Route path="/careers/jobs" element={withLayout(<JobOpenings />)} />
 
                     {/* Redirects & Fallback */}
                     <Route path="/" element={<Navigate to="/login" replace />} />
