@@ -9,6 +9,7 @@ import categoryRoutes from "./routes/category.routes.js";
 import postRoutes from "./routes/post.routes.js";
 import tagRoutes from "./routes/tag.routes.js";
 import pageRoutes from "./routes/page.routes.js";
+import jobOpeningRoutes from "./routes/jobOpening.routes.js";
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/tags", tagRoutes);
 app.use("/api/pages", pageRoutes);
+app.use("/api/jobs", jobOpeningRoutes);
 
 
 // 404 handler
