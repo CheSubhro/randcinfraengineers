@@ -210,7 +210,9 @@ export default function PageForm() {
                 formData
             );
 
-            const image = getResponseData(response);
+            const body = response?.data ?? response;
+            const image = body?.data?.image ?? body?.image ?? getResponseData(response);
+
             const imageUrl = image?.secureUrl || image?.url;
 
             if (!imageUrl || !image?.publicId) {
@@ -255,7 +257,9 @@ export default function PageForm() {
                 formData
             );
 
-            const image = getResponseData(response);
+            const body = response?.data ?? response;
+            const image = body?.data?.image ?? body?.image ?? getResponseData(response);
+
             const imageUrl = image?.secureUrl || image?.url;
 
             if (!imageUrl || !image?.publicId) {
@@ -325,6 +329,8 @@ export default function PageForm() {
 
             const payload = {
                 ...form,
+                featuredImage: form.featuredImage || null,
+                imagePublicId: form.imagePublicId || null,
                 status: requestedStatus,
                 content: editor.getJSON(),
             };
@@ -609,7 +615,7 @@ export default function PageForm() {
                                     <input
                                         ref={inlineInputRef}
                                         type="file"
-                                        accept="image/jpeg,image/png,image/webp"
+                                        accept="image/jpg,image/jpeg,image/png,image/webp"
                                         className="hidden"
                                         onChange={handleInlineImage}
                                     />
@@ -748,6 +754,9 @@ export default function PageForm() {
                                             setFeaturedPreview("");
                                             updateField("featuredImage", "");
                                             updateField("imagePublicId", "");
+                                            if (featuredInputRef.current) {
+                                                featuredInputRef.current.value = "";
+                                            }
                                         }}
                                         aria-label="Remove featured image"
                                     >
@@ -780,7 +789,7 @@ export default function PageForm() {
                             <input
                                 ref={featuredInputRef}
                                 type="file"
-                                accept="image/jpeg,image/png,image/webp"
+                                accept="image/jpg,image/jpeg,image/png,image/webp"
                                 className="hidden"
                                 onChange={handleFeaturedImage}
                             />

@@ -56,9 +56,6 @@ const validatePayload = (schema, body) => {
 
 // CREATE PAGE
 const createPage = asyncHandler(async (req, res) => {
-    console.log("Authenticated Admin:", req.admin);
-    console.log("Admin ID:", req.admin?._id);
-
     const page = await createPageService(req.body, req.admin?._id);
 
     return res.status(201).json({

@@ -1,5 +1,3 @@
-
-
 import axios from "axios";
 import useAuth from "@/hooks/useAuth";
 
@@ -19,6 +17,10 @@ api.interceptors.request.use(
             config.headers.Authorization = `Bearer ${token}`;
         } else {
             delete config.headers.Authorization;
+        }
+
+        if (config.data instanceof FormData) {
+            delete config.headers["Content-Type"];
         }
 
         return config;
