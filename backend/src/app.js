@@ -11,6 +11,7 @@ import tagRoutes from "./routes/tag.routes.js";
 import pageRoutes from "./routes/page.routes.js";
 import jobOpeningRoutes from "./routes/jobOpening.routes.js";
 import jobApplicationRoutes from "./routes/jobApplication.routes.js";
+import subscriberRoutes from "./routes/subscriber.routes.js";
 
 const app = express();
 
@@ -47,6 +48,7 @@ app.use("/api/tags", tagRoutes);
 app.use("/api/pages", pageRoutes);
 app.use("/api/jobs", jobOpeningRoutes);
 app.use("/api/applications", jobApplicationRoutes);
+app.use("/api/subscribers", subscriberRoutes);
 
 
 // 404 handler

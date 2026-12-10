@@ -99,11 +99,7 @@ const NAV_SECTIONS = [
                 path: "/pages",
                 icon: FileCode2,
             },
-            {
-                title: "Menus",
-                path: "/menus",
-                icon: Navigation,
-            },
+            
         ],
     },
     {
