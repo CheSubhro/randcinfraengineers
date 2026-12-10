@@ -79,6 +79,8 @@ const formatEmploymentType = (value) => {
 };
 
 export default function JobOpenings() {
+
+
     const navigate = useNavigate();
 
     const [jobs, setJobs] = useState([]);
@@ -114,9 +116,13 @@ export default function JobOpenings() {
 
             const payload = result?.data ?? result;
 
-            const jobList = Array.isArray(payload)
+            const jobList = (Array.isArray(payload)
                 ? payload
-                : payload?.jobs ?? [];
+                : payload?.jobs ?? []
+            ).map((job) => ({
+                ...job,
+                _id: job._id || job.id,
+            }));
 
             setJobs(jobList);
 
@@ -449,11 +455,14 @@ export default function JobOpenings() {
                                                             size="icon"
                                                             title="Edit Job"
                                                             disabled={busy}
-                                                            onClick={() =>
-                                                                navigate(
-                                                                    `/careers/jobs/${job._id}/edit`
-                                                                )
-                                                            }
+                                                            onClick={() => {
+                                                                if (!job._id) {
+                                                                    setError("Job ID is missing. Please refresh the job list.");
+                                                                    return;
+                                                                }
+
+                                                                navigate(`/careers/jobs/${job._id}/edit`);
+                                                            }}
                                                         >
                                                             <Pencil className="h-4 w-4" />
                                                         </Button>
