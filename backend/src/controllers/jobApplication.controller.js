@@ -134,7 +134,7 @@ const deleteJobApplication = asyncHandler(async (req, res) => {
 });
 
 
-const getJobApplicationResume = AsyncHandler(async (req, res) => {
+const getJobApplicationResume = asyncHandler(async (req, res) => {
     const result = await getJobApplicationResumeUrlService(req.params.id);
 
     return res.status(200).json({
