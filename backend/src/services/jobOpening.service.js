@@ -1,7 +1,17 @@
 import mongoose from "mongoose";
+import { JobOpening } from "../models/jobOpening.model.js";
+import { JobApplication } from "../models/jobApplication.model.js";
+import { ApiError } from "../utils/ApiError.js";
+import HttpStatus from "../utils/HttpStatus.js";
 
-import {JobOpening} from "../models/jobOpening.model.js";
-import {ApiError} from "../utils/ApiError.js";
+const ALLOWED_STATUSES = ["draft", "published", "closed"];
+const ALLOWED_EMPLOYMENT_TYPES = [
+    "full-time",
+    "part-time",
+    "contract",
+    "internship",
+    "temporary",
+];
 
 const slugify = (value = "") => {
     return value
@@ -21,7 +31,7 @@ const generateUniqueSlug = async (value, excludeId = null) => {
     const baseSlug = slugify(value);
 
     if (!baseSlug) {
-        throw new ApiError(400, "Invalid job title or slug.");
+        throw new ApiError(HttpStatus.BAD_REQUEST, "Invalid job title or slug");
     }
 
     let slug = baseSlug;
@@ -47,19 +57,18 @@ const generateUniqueSlug = async (value, excludeId = null) => {
 
 const validateJobOpeningId = (id) => {
     if (!mongoose.isValidObjectId(id)) {
-        throw new ApiError(400, "Invalid job opening ID.");
+        throw new ApiError(HttpStatus.BAD_REQUEST, "Invalid job opening ID");
     }
 };
 
 const validateAdmin = (adminId) => {
     if (!mongoose.isValidObjectId(adminId)) {
-        throw new ApiError(401, "Invalid admin account.");
+        throw new ApiError(HttpStatus.UNAUTHORIZED, "Invalid admin account");
     }
 };
 
 const getPagination = (query = {}) => {
     const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
-
     const limit = Math.min(
         100,
         Math.max(1, Number.parseInt(query.limit, 10) || 10)
@@ -76,11 +85,10 @@ const parseBooleanFilter = (value) => {
 };
 
 // CREATE JOB OPENING
-export const createJobOpeningService = async (payload, adminId) => {
+const createJobOpeningService = async (payload, adminId) => {
     validateAdmin(adminId);
 
     const slug = await generateUniqueSlug(payload.slug || payload.title);
-
     const status = payload.status || "draft";
 
     const jobOpening = await JobOpening.create({
@@ -95,12 +103,11 @@ export const createJobOpeningService = async (payload, adminId) => {
 };
 
 // GET ALL JOB OPENINGS (ADMIN)
-export const getJobOpeningsService = async (query = {}) => {
+const getJobOpeningsService = async (query = {}) => {
     const { page, limit } = getPagination(query);
-
     const filter = {};
 
-    if (["draft", "published", "closed"].includes(query.status)) {
+    if (ALLOWED_STATUSES.includes(query.status)) {
         filter.status = query.status;
     }
 
@@ -108,15 +115,7 @@ export const getJobOpeningsService = async (query = {}) => {
         filter.department = query.department;
     }
 
-    if (
-        [
-            "full-time",
-            "part-time",
-            "contract",
-            "internship",
-            "temporary",
-        ].includes(query.employmentType)
-    ) {
+    if (ALLOWED_EMPLOYMENT_TYPES.includes(query.employmentType)) {
         filter.employmentType = query.employmentType;
     }
 
@@ -145,7 +144,6 @@ export const getJobOpeningsService = async (query = {}) => {
             .sort({ createdAt: -1 })
             .skip(skip)
             .limit(limit),
-
         JobOpening.countDocuments(filter),
     ]);
 
@@ -163,26 +161,26 @@ export const getJobOpeningsService = async (query = {}) => {
 };
 
 // GET SINGLE JOB OPENING (ADMIN)
-export const getJobOpeningByIdService = async (id) => {
+const getJobOpeningByIdService = async (id) => {
     validateJobOpeningId(id);
 
     const job = await JobOpening.findById(id).populate("author", "name email");
 
     if (!job) {
-        throw new ApiError(404, "Job opening not found.");
+        throw new ApiError(HttpStatus.NOT_FOUND, "Job opening not found");
     }
 
     return job;
 };
 
 // UPDATE JOB OPENING
-export const updateJobOpeningService = async (id, payload) => {
+const updateJobOpeningService = async (id, payload) => {
     validateJobOpeningId(id);
 
     const job = await JobOpening.findById(id);
 
     if (!job) {
-        throw new ApiError(404, "Job opening not found.");
+        throw new ApiError(HttpStatus.NOT_FOUND, "Job opening not found");
     }
 
     const updateData = { ...payload };
@@ -207,14 +205,23 @@ export const updateJobOpeningService = async (id, payload) => {
     return job;
 };
 
-// DELETE JOB OPENING
-export const deleteJobOpeningService = async (id) => {
+// DELETE JOB OPENING (BLOCKED IF APPLICATIONS EXIST)
+const deleteJobOpeningService = async (id) => {
     validateJobOpeningId(id);
 
     const job = await JobOpening.findById(id);
 
     if (!job) {
-        throw new ApiError(404, "Job opening not found.");
+        throw new ApiError(HttpStatus.NOT_FOUND, "Job opening not found");
+    }
+
+    const hasApplications = await JobApplication.exists({ jobId: id });
+
+    if (hasApplications) {
+        throw new ApiError(
+            HttpStatus.CONFLICT,
+            "This job has applications. Close the job instead of deleting it"
+        );
     }
 
     await job.deleteOne();
@@ -223,17 +230,17 @@ export const deleteJobOpeningService = async (id) => {
 };
 
 // PUBLISH JOB OPENING
-export const publishJobOpeningService = async (id) => {
+const publishJobOpeningService = async (id) => {
     validateJobOpeningId(id);
 
     const job = await JobOpening.findById(id);
 
     if (!job) {
-        throw new ApiError(404, "Job opening not found.");
+        throw new ApiError(HttpStatus.NOT_FOUND, "Job opening not found");
     }
 
     if (job.status === "published") {
-        throw new ApiError(409, "Job is already published.");
+        throw new ApiError(HttpStatus.CONFLICT, "Job is already published");
     }
 
     job.status = "published";
@@ -245,17 +252,17 @@ export const publishJobOpeningService = async (id) => {
 };
 
 // CLOSE JOB OPENING
-export const closeJobOpeningService = async (id) => {
+const closeJobOpeningService = async (id) => {
     validateJobOpeningId(id);
 
     const job = await JobOpening.findById(id);
 
     if (!job) {
-        throw new ApiError(404, "Job opening not found.");
+        throw new ApiError(HttpStatus.NOT_FOUND, "Job opening not found");
     }
 
     if (job.status === "closed") {
-        throw new ApiError(409, "Job is already closed.");
+        throw new ApiError(HttpStatus.CONFLICT, "Job is already closed");
     }
 
     job.status = "closed";
@@ -266,7 +273,7 @@ export const closeJobOpeningService = async (id) => {
 };
 
 // GET PUBLIC JOB OPENINGS
-export const getPublicJobOpeningsService = async (query = {}) => {
+const getPublicJobOpeningsService = async (query = {}) => {
     const { page, limit } = getPagination(query);
 
     const today = new Date();
@@ -282,15 +289,7 @@ export const getPublicJobOpeningsService = async (query = {}) => {
         filter.department = query.department;
     }
 
-    if (
-        [
-            "full-time",
-            "part-time",
-            "contract",
-            "internship",
-            "temporary",
-        ].includes(query.employmentType)
-    ) {
+    if (ALLOWED_EMPLOYMENT_TYPES.includes(query.employmentType)) {
         filter.employmentType = query.employmentType;
     }
 
@@ -317,7 +316,6 @@ export const getPublicJobOpeningsService = async (query = {}) => {
             .sort({ publishedAt: -1 })
             .skip(skip)
             .limit(limit),
-
         JobOpening.countDocuments(filter),
     ]);
 
@@ -335,9 +333,9 @@ export const getPublicJobOpeningsService = async (query = {}) => {
 };
 
 // GET PUBLIC JOB DETAILS BY SLUG
-export const getPublicJobOpeningBySlugService = async (slug) => {
+const getPublicJobOpeningBySlugService = async (slug) => {
     if (!slug || typeof slug !== "string") {
-        throw new ApiError(400, "Invalid job slug.");
+        throw new ApiError(HttpStatus.BAD_REQUEST, "Invalid job slug");
     }
 
     const normalizedSlug = slugify(slug);
@@ -353,8 +351,20 @@ export const getPublicJobOpeningBySlugService = async (slug) => {
     }).select("-author");
 
     if (!job) {
-        throw new ApiError(404, "Job opening not found.");
+        throw new ApiError(HttpStatus.NOT_FOUND, "Job opening not found");
     }
 
     return job;
+};
+
+export {
+    createJobOpeningService,
+    getJobOpeningsService,
+    getJobOpeningByIdService,
+    updateJobOpeningService,
+    deleteJobOpeningService,
+    publishJobOpeningService,
+    closeJobOpeningService,
+    getPublicJobOpeningsService,
+    getPublicJobOpeningBySlugService,
 };
