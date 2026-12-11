@@ -16,6 +16,7 @@ import Applications from "@/pages/Applications";
 import ApplicationDetails from "@/pages/ApplicationDetails";
 import Subscribers from "@/pages/Subscribers";
 import Comments from "@/pages/Comments";
+import Dashboard from "@/pages/Dashboard";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -25,11 +26,6 @@ const withLayout = (Component) => (
     </ProtectedRoute>
 );
 
-const DashboardHome = () => (
-    <h1 className="text-xl font-semibold tracking-tight">
-        Welcome to Admin Panel
-    </h1>
-);
 
 function App() {
     return (
@@ -40,7 +36,10 @@ function App() {
                     <Route path="/login" element={<Login />} />
 
                     {/* Protected Routes */}
-                    <Route path="/dashboard" element={withLayout(<DashboardHome />)} />
+                    <Route
+                        path="/dashboard"
+                        element={withLayout(<Dashboard />)}
+                    />
                     <Route path="/profile" element={withLayout(<Profile />)} />
                     <Route path="/change-password" element={withLayout(<ChangePassword />)} />
                     <Route path="/categories" element={withLayout(<Categories />)} />
