@@ -74,42 +74,6 @@ export default function NavbarRight({
 
     return (
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-
-            {/* Theme Toggle */}
-            <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                onClick={toggleTheme}
-                aria-label="Toggle theme"
-            >
-                {theme === "light" ? (
-                    <Moon className="size-5" />
-                ) : (
-                    <Sun className="size-5" />
-                )}
-            </Button>
-
-            {/* Notifications */}
-            <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="relative"
-                onClick={onNotificationsClick}
-                aria-label="Notifications"
-            >
-                <Bell className="size-5" />
-
-                {notificationCount > 0 && (
-                    <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-medium text-white">
-                        {notificationCount > 99
-                            ? "99+"
-                            : notificationCount}
-                    </span>
-                )}
-            </Button>
-
             <div className="mx-1 hidden h-7 w-px bg-border sm:block" />
 
             {/* User Profile Dropdown */}
@@ -164,13 +128,6 @@ export default function NavbarRight({
                     >
                         <UserRound className="mr-2 size-4" />
                         My Profile
-                    </DropdownMenuItem>
-
-                    <DropdownMenuItem
-                        onClick={() => navigate("/settings")}
-                    >
-                        <Settings className="mr-2 size-4" />
-                        Account Settings
                     </DropdownMenuItem>
 
                     <DropdownMenuItem

@@ -11,7 +11,7 @@ export default function SidebarFooter({
     return (
         <div className="border-t border-slate-200 p-3">
             <Link
-                to="/help"
+                to="/help-support"
                 onClick={onNavigate}
                 title={collapsed ? "Help & Support" : undefined}
                 className={cn(

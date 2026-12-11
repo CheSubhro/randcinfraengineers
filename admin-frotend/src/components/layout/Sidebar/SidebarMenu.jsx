@@ -111,11 +111,6 @@ const NAV_SECTIONS = [
                 icon: LineChart,
             },
             {
-                title: "Settings",
-                path: "/settings",
-                icon: Settings,
-            },
-            {
                 title: "My Profile",
                 path: "/profile",
                 icon: UserRound,

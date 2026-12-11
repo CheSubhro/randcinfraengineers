@@ -17,6 +17,7 @@ import ApplicationDetails from "@/pages/ApplicationDetails";
 import Subscribers from "@/pages/Subscribers";
 import Comments from "@/pages/Comments";
 import Dashboard from "@/pages/Dashboard";
+import HelpSupport from "@/pages/HelpSupport";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AuthInitializer from "@/components/auth/AuthInitializer";
 
@@ -36,10 +37,8 @@ function App() {
                     <Route path="/login" element={<Login />} />
 
                     {/* Protected Routes */}
-                    <Route
-                        path="/dashboard"
-                        element={withLayout(<Dashboard />)}
-                    />
+                    <Route path="/dashboard" element={withLayout(<Dashboard />)} />
+                    <Route path="/help-support" element={withLayout(<HelpSupport />)} />
                     <Route path="/profile" element={withLayout(<Profile />)} />
                     <Route path="/change-password" element={withLayout(<ChangePassword />)} />
                     <Route path="/categories" element={withLayout(<Categories />)} />
