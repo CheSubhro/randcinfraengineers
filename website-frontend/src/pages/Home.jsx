@@ -1,12 +1,9 @@
 import React from 'react'
+import HeroSection from '../components/home/HeroSection';
 
 const Home = () => {
     return (
-        <div className="flex min-h-screen items-center justify-center bg-slate-950">
-            <h1 className="text-4xl font-bold text-white">
-                R&C Infra Engineers
-            </h1>
-        </div>
+        <HeroSection/>
     );
 };
 
