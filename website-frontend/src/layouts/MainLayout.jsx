@@ -1,17 +1,17 @@
 
-import React from 'react';
-import { Flex, Box } from '@chakra-ui/react';
-import { Navbar, Footer } from '../components/layout/index'; 
+import { Navbar, Footer } from "../components/layout";
 
 const MainLayout = ({ children }) => {
     return (
-        <Flex direction="column" minH="100vh">
+        <div className="flex min-h-screen flex-col">
             <Navbar />
-                <Box as="main" flex="1" p={4}>
-                    {children}
-                </Box>
+
+            <main className="w-full flex-1">
+                {children}
+            </main>
+
             <Footer />
-        </Flex>
+        </div>
     );
 };
 

@@ -1,74 +1,142 @@
 
+import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiChevronRight } from "react-icons/fi";
 
-import React from 'react';
-import { Box, Stack, Text, Link, HStack } from '@chakra-ui/react';
-import { FiGithub, FiTwitter, FiLinkedin } from 'react-icons/fi';
+const quickLinks = [
+    { label: "Home", to: "/" },
+    { label: "About Us", to: "/about" },
+    { label: "Services", to: "/services" },
+    { label: "Our Team", to: "/team" },
+    { label: "Careers", to: "/careers" },
+];
 
-const Footer = () => {
+const importantLinks = [
+    { label: "Blog & News", to: "/blog" },
+    { label: "Contact Us", to: "/contact" },
+    { label: "Privacy Policy", to: "/privacy-policy" },
+    { label: "Terms & Conditions", to: "/terms-conditions" },
+];
+
+export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <Box 
-            as="footer" 
-            bg="#f8fafc" // Soft and premium metallic gray background
-            color="gray.500" 
-            borderTop="1px solid" 
-            borderColor="gray.100"
-            w="100%"
-            mt="auto" // Forces footer to the bottom of the layout structure
-        >
-            <Stack 
-                maxW="6xl" 
-                mx="auto"
-                px="6"
-                py="6" 
-                direction={{ base: 'column', sm: 'row' }} 
-                spaceY={{ base: '3', sm: '0' }} // Supplies structural vertical spacing on mobile viewports
-                justify="space-between" 
-                align="center"
-            >
-                {/* ©️ Copyright Text Label */}
-                <Text fontSize="sm" fontWeight="medium" color="gray.500">
-                    &copy; {currentYear} <Box as="span" fontWeight="bold" color="blue.600">CheSubhro</Box>. All rights reserved.
-                </Text>
+        <footer className="bg-slate-950 text-slate-300">
 
-                {/* 🔗 Social Media Action Anchors (Targeted externally, standard routing preventions omitted) */}
-                <HStack spaceX="6">
-                    <Link 
-                        href="https://github.com/CheSubhro" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        fontSize="lg"
-                        color="gray.500"
-                        _hover={{ color: "blue.600", transform: "scale(1.1)" }}
-                        transition="all 0.2s"
-                    >
-                        <FiGithub />
-                    </Link>
-                    
-                    <Link 
-                        href="#" 
-                        fontSize="lg"
-                        color="gray.500"
-                        _hover={{ color: "sky.500", transform: "scale(1.1)" }}
-                        transition="all 0.2s"
-                    >
-                        <FiTwitter />
-                    </Link>
-                    
-                    <Link 
-                        href="#" 
-                        fontSize="lg"
-                        color="gray.500"
-                        _hover={{ color: "blue.700", transform: "scale(1.1)" }}
-                        transition="all 0.2s"
-                    >
-                        <FiLinkedin />
-                    </Link>
-                </HStack>
-            </Stack>
-        </Box>
+            {/* Main Footer */}
+            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+                <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+
+                    {/* Company Information */}
+                    <div className="sm:col-span-2 lg:col-span-1">
+                        <Link to="/" className="inline-flex items-center gap-3">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-700 text-white">
+                                <span className="text-lg font-bold">
+                                    R&C
+                                </span>
+                            </div>
+
+                            <div className="leading-tight">
+                                <span className="block text-lg font-bold text-white">
+                                    R&C Infra
+                                </span>
+                                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                                    Engineers
+                                </span>
+                            </div>
+                        </Link>
+
+                        <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
+                            Welcome to R&C Infra Engineers. Explore our
+                            services, projects and professional expertise
+                            through our website.
+                        </p>
+
+                        <Link
+                            to="/about"
+                            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 transition-colors hover:text-blue-300"
+                        >
+                            Learn More
+                            <FiArrowUpRight />
+                        </Link>
+                    </div>
+
+                    {/* Quick Links */}
+                    <div>
+                        <h3 className="mb-5 text-base font-semibold text-white">
+                            Quick Links
+                        </h3>
+
+                        <ul className="space-y-3">
+                            {quickLinks.map((item) => (
+                                <li key={item.to}>
+                                    <Link
+                                        to={item.to}
+                                        className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+                                    >
+                                        <FiChevronRight className="text-blue-500 transition-transform group-hover:translate-x-1" />
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Important Links */}
+                    <div>
+                        <h3 className="mb-5 text-base font-semibold text-white">
+                            Important Links
+                        </h3>
+
+                        <ul className="space-y-3">
+                            {importantLinks.map((item) => (
+                                <li key={item.to}>
+                                    <Link
+                                        to={item.to}
+                                        className="group inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+                                    >
+                                        <FiChevronRight className="text-blue-500 transition-transform group-hover:translate-x-1" />
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Contact CTA */}
+                    <div>
+                        <h3 className="mb-5 text-base font-semibold text-white">
+                            Get in Touch
+                        </h3>
+
+                        <p className="text-sm leading-7 text-slate-400">
+                            Have a question or want to discuss a project?
+                            Visit our contact page to get in touch with us.
+                        </p>
+
+                        <Link
+                            to="/contact"
+                            className="mt-5 inline-flex items-center gap-2 rounded-md bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-600"
+                        >
+                            Contact Our Team
+                            <FiArrowUpRight className="text-lg" />
+                        </Link>
+                    </div>
+                </div>
+            </div>
+
+            {/* Copyright */}
+            <div className="border-t border-slate-800">
+                <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-center text-xs text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between md:text-left lg:px-8">
+                    <p>
+                        © {currentYear} R&C Infra Engineers. All rights reserved.
+                    </p>
+
+                    <p>
+                        Designed for R&C Infra Engineers
+                    </p>
+                </div>
+            </div>
+        </footer>
     );
-};
-
-export default Footer;
+}

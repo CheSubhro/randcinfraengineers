@@ -1,126 +1,134 @@
 
-// src/components/layout/Navbar/Navbar.jsx
-import React, { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
-import { Box, Flex, Button, HStack, Link, Stack } from '@chakra-ui/react';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
-const Navbar = () => {
-    // 🆕 In v3, managing the mobile drawer/menu state using a basic React state is recommended over useDisclosure
-    const [isOpen, setIsOpen] = useState(false);
-    const toggleMenu = () => setIsOpen(!isOpen);
+const NAV_LINKS = [
+    { label: "Home", to: "/", end: true },
+    { label: "About Us", to: "/about" },
+    { label: "Services", to: "/services" },
+    { label: "Our Team", to: "/team" },
+    { label: "Blog", to: "/blog" },
+    { label: "Careers", to: "/careers" },
+];
 
-    // Consolidated navigation links array
-    const navLinks = [
-        { label: 'Home', path: '/' },
-        { label: 'Products', path: '/products' },
-        { label: 'About', path: '/about' },
-    ];
+const navLinkClass = ({ isActive }) =>
+    `relative py-2 text-sm font-medium transition-colors duration-200 ${isActive
+        ? "text-blue-700"
+        : "text-slate-700 hover:text-blue-700"
+    }`;
+
+export default function Navbar() {
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+    const closeMobileMenu = () => setMobileMenuOpen(false);
 
     return (
-        <Box 
-            bg="white" 
-            px={{ base: "4", md: "6" }} // 🆕 Slightly reduced mobile padding to 4 to prevent icons from touching the viewport edges
-            boxShadow="sm" 
-            position="sticky" 
-            top="0" 
-            zIndex="1000" 
-            borderBottom="1px solid" 
-            borderColor="gray.100"
-        >
-            {/* 🆕 Explicitly set w="100%" alongside h="16" to ensure contents stay perfectly contained within the viewport */}
-            <Flex h="16" w="100%" alignItems="center" justifyContent="space-between">
-                
-                {/* 📱 Modern toggle button for mobile screens */}
-                <Box 
-                    display={{ base: 'block', md: 'none' }} 
-                    onClick={toggleMenu} 
-                    fontSize="2xl" 
-                    cursor="pointer"
-                    color="gray.700"
-                    mr="2" // 🆕 Added a subtle right margin for structural breathing room on smaller viewports
+        <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md">
+            <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+
+                {/* Brand */}
+                <Link
+                    to="/"
+                    onClick={closeMobileMenu}
+                    className="flex shrink-0 items-center gap-3"
                 >
-                    {isOpen ? <FiX /> : <FiMenu />}
-                </Box>
-                
-                {/* 🏷️ Brand Logo and Desktop Menu */}
-                <HStack spaceX={{ base: "2", md: "8" }} alignItems="center"> {/* 🆕 Optimized spacing for narrow mobile displays */}
-                    <Box 
-                        as={RouterLink} 
-                        to="/" 
-                        fontWeight="extrabold" 
-                        fontSize={{ base: "lg", md: "xl" }} // 🆕 Scaled down logo font size slightly (lg) on mobile viewports
-                        color="blue.600"
-                        letterSpacing="tight"
-                        _hover={{ textDecoration: 'none' }}
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-blue-900 text-white">
+                        <span className="text-lg font-bold tracking-tight">
+                            R&C
+                        </span>
+                    </div>
+
+                    <div className="leading-tight">
+                        <span className="block text-lg font-bold tracking-tight text-slate-900">
+                            R&C Infra
+                        </span>
+                        <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                            Engineers
+                        </span>
+                    </div>
+                </Link>
+
+                {/* Desktop Navigation */}
+                <nav className="hidden items-center gap-7 lg:flex">
+                    {NAV_LINKS.map((item) => (
+                        <NavLink
+                            key={item.to}
+                            to={item.to}
+                            end={item.end}
+                            className={navLinkClass}
+                        >
+                            {({ isActive }) => (
+                                <>
+                                    {item.label}
+                                    {isActive && (
+                                        <span className="absolute -bottom-[29px] left-0 h-0.5 w-full bg-blue-700" />
+                                    )}
+                                </>
+                            )}
+                        </NavLink>
+                    ))}
+                </nav>
+
+                {/* Desktop Contact Button */}
+                <div className="hidden lg:block">
+                    <Link
+                        to="/contact"
+                        className="inline-flex items-center gap-2 rounded-md bg-blue-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
                     >
-                        CheSubhro
-                    </Box>
+                        Contact Us
+                        <FiArrowUpRight className="text-lg" />
+                    </Link>
+                </div>
 
-                    {/* 💻 Desktop Navigation */}
-                    <HStack as="nav" spaceX="6" display={{ base: 'none', md: 'flex' }}>
-                        {navLinks.map((link) => (
-                            <Link 
-                                key={link.label}
-                                as={RouterLink} 
-                                to={link.path}
-                                fontWeight="medium"
-                                color="gray.600"
-                                fontSize="sm"
-                                transition="all 0.2s"
-                                _hover={{ color: "blue.600", textDecoration: "none" }}
+                {/* Mobile Menu Toggle */}
+                <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen((previous) => !previous)}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-800 transition-colors hover:bg-slate-100 lg:hidden"
+                    aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={mobileMenuOpen}
+                >
+                    {mobileMenuOpen ? (
+                        <FiX className="text-2xl" />
+                    ) : (
+                        <FiMenu className="text-2xl" />
+                    )}
+                </button>
+            </div>
+
+            {/* Mobile Navigation */}
+            {mobileMenuOpen && (
+                <div className="border-t border-slate-200 bg-white px-4 py-5 shadow-lg lg:hidden sm:px-6">
+                    <nav className="mx-auto flex max-w-7xl flex-col">
+                        {NAV_LINKS.map((item) => (
+                            <NavLink
+                                key={item.to}
+                                to={item.to}
+                                end={item.end}
+                                onClick={closeMobileMenu}
+                                className={({ isActive }) =>
+                                    `border-b border-slate-100 py-3 text-sm font-medium transition-colors ${isActive
+                                        ? "text-blue-700"
+                                        : "text-slate-700 hover:text-blue-700"
+                                    }`
+                                }
                             >
-                                {link.label}
-                            </Link>
+                                {item.label}
+                            </NavLink>
                         ))}
-                    </HStack>
-                </HStack>
 
-                {/* 🔑 Right Side Action Button */}
-                {/* 🆕 Kept at minW="fit-content" inside the flex container to guarantee the action element never squishes or breaks onto new lines */}
-                <Flex alignItems="center" minW="fit-content"> 
-                    <Button 
-                        as={RouterLink}
-                        to="/login"
-                        bg="blue.600" 
-                        color="white"
-                        size="sm" 
-                        borderRadius="lg"
-                        px={{ base: "3", md: "5" }} // 🆕 Compressed horizontal padding to 3 on mobile for a tighter, cleaner button footprint
-                        fontWeight="semibold"
-                        _hover={{ bg: "blue.700" }}
-                        boxShadow="0 4px 12px rgba(37, 99, 235, 0.15)"
-                    >
-                        Login
-                    </Button>
-                </Flex>
-            </Flex>
-
-            {/* Mobile Menu Content */}
-            {isOpen && (
-                <Box pb="4" display={{ md: 'none' }}>
-                    <Stack as="nav" spaceY="3" mt="2">
-                        {navLinks.map((link) => (
-                            <Link 
-                                key={link.label}
-                                as={RouterLink} 
-                                to={link.path}
-                                onClick={toggleMenu}
-                                fontWeight="medium"
-                                color="gray.700"
-                                py="2"
-                                px="3"
-                                borderRadius="md"
-                                _hover={{ bg: "blue.50", color: "blue.600", textDecoration: "none" }}
-                            >
-                                {link.label}
-                            </Link>
-                        ))}
-                    </Stack>
-                </Box>
+                        <Link
+                            to="/contact"
+                            onClick={closeMobileMenu}
+                            className="mt-5 inline-flex items-center justify-center gap-2 rounded-md bg-blue-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+                        >
+                            Contact Us
+                            <FiArrowUpRight className="text-lg" />
+                        </Link>
+                    </nav>
+                </div>
             )}
-        </Box>
+        </header>
     );
-};
-
-export default Navbar;
+}
