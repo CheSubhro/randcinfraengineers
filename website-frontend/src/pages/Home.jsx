@@ -1,9 +1,12 @@
-import React from 'react'
-import HeroSection from '../components/home/HeroSection';
+import HeroSection from "../components/home/HeroSection";
+import AboutSnapshot from "../components/home/AboutSnapshot";
 
 const Home = () => {
     return (
-        <HeroSection/>
+        <>
+            <HeroSection />
+            <AboutSnapshot />
+        </>
     );
 };
 
