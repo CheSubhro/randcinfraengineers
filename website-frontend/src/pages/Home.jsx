@@ -4,6 +4,7 @@ import ServicesOverview from "../components/home/ServicesOverview";
 import FeaturedProjects from "../components/home/FeaturedProjects";
 import WhyChooseUs from "../components/home/WhyChooseUs";
 import ExecutionProcess from "../components/home/ExecutionProcess";
+import ClientTrustSection from "../components/home/ClientTrustSection";
 
 const Home = () => {
     return (
@@ -14,6 +15,7 @@ const Home = () => {
             <FeaturedProjects/>
             <WhyChooseUs/>
             <ExecutionProcess/>
+            <ClientTrustSection/>
         </>
     );
 };

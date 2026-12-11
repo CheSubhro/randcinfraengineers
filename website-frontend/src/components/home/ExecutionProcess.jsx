@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import {
     FiMapPin,
     FiPenTool,
@@ -166,13 +166,13 @@ export default function ExecutionProcess() {
                         </p>
                     </div>
 
-                    <a
-                        href="/contact"
+                    <Link
+                        to="/contact"
                         className="inline-flex shrink-0 items-center gap-3 rounded-md bg-blue-900 px-6 py-4 text-sm font-bold text-white transition hover:bg-blue-800"
                     >
                         Discuss Your Project
                         <FiArrowRight className="text-lg" />
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section>
