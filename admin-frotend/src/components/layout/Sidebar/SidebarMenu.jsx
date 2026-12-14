@@ -105,11 +105,7 @@ const NAV_SECTIONS = [
     {
         label: "System",
         items: [
-            {
-                title: "SEO & Analytics",
-                path: "/seo-analytics",
-                icon: LineChart,
-            },
+            
             {
                 title: "My Profile",
                 path: "/profile",
