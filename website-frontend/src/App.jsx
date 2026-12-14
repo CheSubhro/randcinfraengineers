@@ -10,6 +10,7 @@ import Blog from "./pages/Blog";
 import Careers from "./pages/Careers";
 import Contact from "./pages/Contact";
 import TermsConditions from "./pages/TermsConditions";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
                     <Route path="/careers" element={<Careers />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/terms-conditions" element={<TermsConditions />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </MainLayout>
