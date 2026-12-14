@@ -6,6 +6,7 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import Projects from "./pages/Projects";
 import OurTeam from "./pages/OurTeam";
+import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
                     <Route path="/services" element={<Services />} />
                     <Route path="/projects" element={<Projects />} />
                     <Route path="/team" element={<OurTeam />} />
+                    <Route path="/blog" element={<Blog />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </MainLayout>
