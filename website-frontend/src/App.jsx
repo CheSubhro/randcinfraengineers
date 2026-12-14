@@ -8,6 +8,8 @@ import Projects from "./pages/Projects";
 import OurTeam from "./pages/OurTeam";
 import Blog from "./pages/Blog";
 import Careers from "./pages/Careers";
+import Contact from "./pages/Contact";
+import TermsConditions from "./pages/TermsConditions";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -23,6 +25,8 @@ function App() {
                     <Route path="/team" element={<OurTeam />} />
                     <Route path="/blog" element={<Blog />} />
                     <Route path="/careers" element={<Careers />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/terms-conditions" element={<TermsConditions />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
             </MainLayout>
